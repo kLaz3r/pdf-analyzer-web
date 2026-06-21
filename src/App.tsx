@@ -11,8 +11,7 @@ import { ResultsSummary } from './components/ResultsSummary'
 import { LogPanel } from './components/LogPanel'
 import { SheetTabs } from './components/SheetTabs'
 import { DownloadButton } from './components/DownloadButton'
-
-import './App.css'
+import { ThemeToggle } from './components/ui/theme-toggle'
 
 export default function App() {
   const { t } = useTranslation()
@@ -22,18 +21,14 @@ export default function App() {
   const [logs, setLogs] = useState<LogEntry[]>([])
   const [running, setRunning] = useState(false)
   const [activeTab, setActiveTab] = useState('sorted')
-  const [verbose, setVerbose] = useState(false)
   const logsRef = useRef<LogEntry[]>([])
-  const verboseRef = useRef(verbose)
-
-  verboseRef.current = verbose
 
   const addLog = useCallback((entry: LogEntry) => {
-    if (entry.level === 'DEBUG' && !verboseRef.current) return
     logsRef.current = [...logsRef.current, entry]
     setLogs([...logsRef.current])
   }, [])
 
+  // eslint-disable-next-line react-hooks/refs
   const logger = useRef(createLogger(addLog)).current
 
   const handleFileSelect = useCallback((f: File) => {
@@ -93,25 +88,24 @@ export default function App() {
   }, [file, running, logger, t])
 
   return (
-    <div className="app">
-      <header className="app-header">
-        <h1>{t('app.title')}</h1>
-        <p className="subtitle">{t('app.subtitle')}</p>
+    <div className={`mx-auto flex max-w-6xl flex-col gap-4 p-4 ${!file ? 'min-h-screen justify-center' : ''}`}>
+      <header className="text-center">
+        <img src="/logotip.png" alt="Logo" className="mx-auto mb-2 h-20 w-auto object-contain" />
+        <div className="flex items-center justify-center gap-3">
+          <h1 className="text-2xl font-bold">
+            {t('app.title')}
+            <span className="ml-2 inline-flex items-center rounded-full border border-brand-orange bg-brand-orange/10 px-2 py-0.5 text-xs font-semibold text-brand-orange">Beta</span>
+          </h1>
+          <ThemeToggle />
+        </div>
+        <p className="text-sm text-gray-500 dark:text-gray-400">{t('app.subtitle')}</p>
       </header>
 
-      <div className="toolbar">
+      <div className="flex flex-wrap items-start gap-3">
         <FileInput onFileSelect={handleFileSelect} disabled={running} />
-        <div className="toolbar-actions">
-          <label className="verbose-toggle">
-            <input
-              type="checkbox"
-              checked={verbose}
-              onChange={e => setVerbose(e.target.checked)}
-            />
-            {t('app.verbose')}
-          </label>
+        <div className="flex shrink-0 items-center gap-2">
           <button
-            className="btn btn-run"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-purple px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-purple/85 disabled:pointer-events-none disabled:opacity-50"
             onClick={handleRun}
             disabled={!file || running}
           >

@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ColumnDef } from '../types'
+import { cn } from '../lib/utils'
 
 interface DataTableProps<T extends Record<string, unknown>> {
   columns: ColumnDef<T>[]
@@ -34,34 +35,39 @@ export function DataTable<T extends Record<string, unknown>>({ columns, data }: 
   }
 
   if (data.length === 0) {
-    return <div className="data-table-empty">{t('dataTable.noData')}</div>
+    return <div className="p-6 text-center text-sm text-gray-400 dark:text-gray-500">{t('dataTable.noData')}</div>
   }
 
   return (
-    <div className="data-table-wrapper">
-      <table className="data-table">
-        <thead>
+    <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
+      <table className="w-full text-left text-xs">
+        <thead className="border-b border-gray-200 bg-brand-purple/[0.04] text-xs font-medium uppercase text-brand-purple/70 dark:border-gray-700 dark:bg-white/[0.03] dark:text-gray-400">
           <tr>
             {columns.map(col => (
               <th
                 key={col.key}
                 onClick={() => toggleSort(col.key)}
-                className={sortKey === col.key ? (sortAsc ? 'sorted-asc' : 'sorted-desc') : ''}
+                className={cn(
+                  "sticky top-0 cursor-pointer select-none px-2.5 py-2",
+                  sortKey === col.key && "bg-blue-50 text-brand-purple dark:bg-blue-900/20"
+                )}
               >
                 {col.label}
-                {sortKey === col.key && <span className="sort-arrow">{sortAsc ? ' ▲' : ' ▼'}</span>}
+                {sortKey === col.key && (
+                  <span className="text-[0.6875rem]">{sortAsc ? ' ▲' : ' ▼'}</span>
+                )}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
           {sorted.map((row, i) => (
-            <tr key={i}>
+            <tr key={i} className="hover:bg-gray-50 dark:hover:bg-white/[0.03]">
               {columns.map(col => {
                 const val = col.render
                   ? col.render(row as T)
                   : (row[col.key] as string | number)
-                return <td key={col.key}>{val ?? ''}</td>
+                return <td key={col.key} className="whitespace-nowrap px-2.5 py-1.5 text-gray-700 dark:text-gray-300">{val ?? ''}</td>
               })}
             </tr>
           ))}

@@ -16,7 +16,10 @@ export function DownloadButton({ result, fileName }: DownloadButtonProps) {
     : 'combined_page_dimensions.xlsx'
 
   return (
-    <button className="btn btn-download" onClick={() => downloadExcel(result, suggestedName)}>
+    <button
+      className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-teal px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-teal-light disabled:pointer-events-none disabled:opacity-50"
+      onClick={() => downloadExcel(result, suggestedName)}
+    >
       {t('download.button')}
     </button>
   )

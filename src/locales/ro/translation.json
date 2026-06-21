@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "Analizator PDF",
+    "title": "Calculator PDF",
     "subtitle": "Calculator Dimensiuni Pagini și Costuri Printare",
     "verbose": "Detaliat",
     "runAnalysis": "Analizează",
@@ -15,7 +15,7 @@
     "totalPages": "Total pagini:",
     "a4Pages": "Pagini A4:",
     "a3Pages": "Pagini A3:",
-    "customPages": "Pagini personalizate:",
+    "customPages": "Pagini atipice:",
     "rollGroups": "Grupuri role:",
     "costs": "Costuri",
     "category": "Categorie",
@@ -30,7 +30,7 @@
   },
   "sheetTabs": {
     "sorted": "Sortate",
-    "custom": "Personalizate",
+    "custom": "Atipice",
     "costSummary": "Sumar Costuri",
     "rollOptimization": "Optimizare Role",
     "roll": " Rolă {{width}}mm ({{count}})",
@@ -62,7 +62,7 @@
     "sortedDimensions": "Dimensiuni Sortate",
     "a4Pages": "Pagini A4",
     "a3Pages": "Pagini A3",
-    "customPages": "Pagini Personalizate",
+    "customPages": "Pagini Atipice",
     "costSummary": "Sumar Costuri",
     "rollOptimization": "Optimizare Role",
     "page": "Pagină",
@@ -91,9 +91,9 @@
   "logs": {
     "startingAnalysis": "Se începe analiza...",
     "noPagesFound": "Nu s-au găsit pagini în PDF",
-    "foundPages": "S-au găsit {{a4}} A4, {{a3}} A3, {{custom}} pagini personalizate",
-    "customPagesOrganized": "Pagini personalizate organizate în {{count}} grupuri de role",
-    "surfaceArea": "Suprafața paginilor personalizate: {{area}} m²",
+    "foundPages": "S-au găsit {{a4}} A4, {{a3}} A3, {{custom}} pagini atipice",
+    "customPagesOrganized": "Pagini atipice organizate în {{count}} grupuri de role",
+    "surfaceArea": "Suprafața paginilor atipice: {{area}} m²",
     "analysisComplete": "Analiză completă!",
     "analysisFailed": "Analiză eșuată: {{error}}",
     "processingPdf": "Se procesează PDF-ul cu {{count}} pagini",

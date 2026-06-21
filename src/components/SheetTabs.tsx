@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { AnalysisResult, ColumnDef } from '../types'
+import { cn } from '../lib/utils'
 import { DataTable } from './DataTable'
 
 interface SheetTabsProps {
@@ -31,7 +32,7 @@ function costRows(result: AnalysisResult): GenericRow[] {
   return [
     { Category: 'A4', Pages: result.a4Pages.length, 'Surface (m²)': '-', Color: euro(a4Color), 'B/W': euro(a4Bw), Lines: '-', Mixt: '-', 'Full Color': '-', Scan: '-' },
     { Category: 'A3', Pages: result.a3Pages.length, 'Surface (m²)': '-', Color: euro(a3Color), 'B/W': euro(a3Bw), Lines: '-', Mixt: '-', 'Full Color': '-', Scan: '-' },
-    { Category: 'Personalizate', Pages: result.customPages.length, 'Surface (m²)': surface.toFixed(4), Color: '-', 'B/W': '-', Lines: `${Math.round(surface * 34)} €`, Mixt: `${Math.round(surface * 40)} €`, 'Full Color': `${Math.round(surface * 60)} €`, Scan: `${Math.round(surface * 14)} €` },
+    { Category: 'Atipice', Pages: result.customPages.length, 'Surface (m²)': surface.toFixed(4), Color: '-', 'B/W': '-', Lines: `${Math.round(surface * 34)} €`, Mixt: `${Math.round(surface * 40)} €`, 'Full Color': `${Math.round(surface * 60)} €`, Scan: `${Math.round(surface * 14)} €` },
   ]
 }
 
@@ -131,19 +132,24 @@ export function SheetTabs({ result, activeTab, onTabChange }: SheetTabsProps) {
   }
 
   return (
-    <div className="sheet-tabs">
-      <div className="tab-bar">
+    <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-[#1a1a24]">
+      <div className="flex overflow-x-auto border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-[#14141c]">
         {tabs.map(tab => (
           <button
             key={tab.id}
-            className={`tab-btn ${activeTab === tab.id ? 'active' : ''}`}
+            className={cn(
+              "whitespace-nowrap border-b-2 px-3.5 py-2 text-xs font-medium transition-all",
+              activeTab === tab.id
+                ? "border-brand-purple text-brand-purple"
+                : "border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 dark:text-gray-400 dark:hover:border-gray-600 dark:hover:text-gray-200"
+            )}
             onClick={() => onTabChange(tab.id)}
           >
             {tab.label}
           </button>
         ))}
       </div>
-      <div className="tab-content">
+      <div className="overflow-x-auto p-2">
         {renderTab()}
       </div>
     </div>
