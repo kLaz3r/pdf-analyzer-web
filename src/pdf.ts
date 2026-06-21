@@ -3,6 +3,7 @@ import { Config } from './config'
 import { categorizePageCategory } from './categorize'
 import type { PageInfo } from './types'
 import type { Logger } from './logger'
+import i18n from './i18n'
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs'
 
@@ -10,7 +11,7 @@ export async function getPageDimensions(file: File, logger: Logger): Promise<Pag
   const arrayBuffer = await file.arrayBuffer()
   const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise
 
-  logger.info(`Processing PDF with ${pdfDoc.numPages} pages`)
+  logger.info(i18n.t('logs.processingPdf', { count: pdfDoc.numPages }))
 
   const pages: PageInfo[] = []
 
@@ -32,10 +33,10 @@ export async function getPageDimensions(file: File, logger: Logger): Promise<Pag
         category,
       })
     } catch {
-      logger.warn(`Error processing page ${i}`)
+      logger.warn(i18n.t('logs.errorProcessingPage', { page: i }))
     }
   }
 
-  logger.info(`Successfully processed ${pages.length} pages`)
+  logger.info(i18n.t('logs.successfullyProcessed', { count: pages.length }))
   return pages
 }

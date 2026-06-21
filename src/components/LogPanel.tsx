@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { LogEntry } from '../types'
 
 interface LogPanelProps {
@@ -6,6 +7,7 @@ interface LogPanelProps {
 }
 
 export function LogPanel({ logs }: LogPanelProps) {
+  const { t } = useTranslation()
   const bottomRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -14,10 +16,10 @@ export function LogPanel({ logs }: LogPanelProps) {
 
   return (
     <div className="log-panel">
-      <h3>Logs</h3>
+      <h3>{t('logPanel.title')}</h3>
       <div className="log-entries">
         {logs.length === 0 ? (
-          <div className="log-empty">No logs yet</div>
+          <div className="log-empty">{t('logPanel.empty')}</div>
         ) : (
           logs.map((entry, i) => (
             <div key={i} className={`log-entry log-${entry.level.toLowerCase()}`}>

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { AnalysisResult } from '../types'
 import { buildCostSummary } from '../pricing'
 
@@ -7,6 +8,7 @@ interface ResultsSummaryProps {
 }
 
 export function ResultsSummary({ result, fileName }: ResultsSummaryProps) {
+  const { t } = useTranslation()
   if (!result) return null
 
   const costs = buildCostSummary(
@@ -18,30 +20,30 @@ export function ResultsSummary({ result, fileName }: ResultsSummaryProps) {
 
   return (
     <div className="results-summary">
-      <h3>Summary</h3>
+      <h3>{t('summary.title')}</h3>
       <table>
         <tbody>
-          <tr><td>File:</td><td>{fileName ?? '-'}</td></tr>
-          <tr><td>Total pages:</td><td>{result.dimensions.length}</td></tr>
-          <tr><td>A4 pages:</td><td>{result.a4Pages.length}</td></tr>
-          <tr><td>A3 pages:</td><td>{result.a3Pages.length}</td></tr>
-          <tr><td>Custom pages:</td><td>{result.customPages.length}</td></tr>
-          <tr><td>Roll groups:</td><td>{result.rollSummaries.length}</td></tr>
+          <tr><td>{t('summary.file')}</td><td>{fileName ?? '-'}</td></tr>
+          <tr><td>{t('summary.totalPages')}</td><td>{result.dimensions.length}</td></tr>
+          <tr><td>{t('summary.a4Pages')}</td><td>{result.a4Pages.length}</td></tr>
+          <tr><td>{t('summary.a3Pages')}</td><td>{result.a3Pages.length}</td></tr>
+          <tr><td>{t('summary.customPages')}</td><td>{result.customPages.length}</td></tr>
+          <tr><td>{t('summary.rollGroups')}</td><td>{result.rollSummaries.length}</td></tr>
         </tbody>
       </table>
-      <h3>Costs</h3>
+      <h3>{t('summary.costs')}</h3>
       <table>
         <thead>
           <tr>
-            <th>Category</th>
-            <th>Pages</th>
-            <th>Surface (m²)</th>
-            <th>Color</th>
-            <th>B/W</th>
-            <th>Lines</th>
-            <th>Mixt</th>
-            <th>Full Color</th>
-            <th>Scan</th>
+            <th>{t('summary.category')}</th>
+            <th>{t('summary.pages')}</th>
+            <th>{t('summary.surface')}</th>
+            <th>{t('summary.color')}</th>
+            <th>{t('summary.bw')}</th>
+            <th>{t('summary.lines')}</th>
+            <th>{t('summary.mixt')}</th>
+            <th>{t('summary.fullColor')}</th>
+            <th>{t('summary.scan')}</th>
           </tr>
         </thead>
         <tbody>

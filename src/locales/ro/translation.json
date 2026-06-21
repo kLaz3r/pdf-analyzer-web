@@ -1,0 +1,103 @@
+{
+  "app": {
+    "title": "Analizator PDF",
+    "subtitle": "Calculator Dimensiuni Pagini și Costuri Printare",
+    "verbose": "Detaliat",
+    "runAnalysis": "Analizează",
+    "processing": "Se procesează…"
+  },
+  "fileInput": {
+    "placeholder": "Plasați PDF aici sau faceți clic pentru a naviga"
+  },
+  "summary": {
+    "title": "Rezumat",
+    "file": "Fișier:",
+    "totalPages": "Total pagini:",
+    "a4Pages": "Pagini A4:",
+    "a3Pages": "Pagini A3:",
+    "customPages": "Pagini personalizate:",
+    "rollGroups": "Grupuri role:",
+    "costs": "Costuri",
+    "category": "Categorie",
+    "pages": "Pagini",
+    "surface": "Suprafață (m²)",
+    "color": "Color",
+    "bw": "A/N",
+    "lines": "Linii",
+    "mixt": "Mix",
+    "fullColor": "Full Color",
+    "scan": "Scanare"
+  },
+  "sheetTabs": {
+    "sorted": "Sortate",
+    "custom": "Personalizate",
+    "costSummary": "Sumar Costuri",
+    "rollOptimization": "Optimizare Role",
+    "roll": " Rolă {{width}}mm ({{count}})",
+    "page": "Pagină",
+    "width": "Lățime (mm)",
+    "height": "Înălțime (mm)",
+    "category": "Categorie",
+    "optimalRoll": "Rolă optimă (mm)",
+    "rotation": "Rotire",
+    "waste": "Deșeu (mm)",
+    "rollWidth": "Lățime rolă (mm)",
+    "rotated": "Rotite",
+    "totalWaste": "Deșeu total (mm)",
+    "avgWaste": "Deșeu mediu (mm)",
+    "yes": "Da",
+    "no": "Nu"
+  },
+  "download": {
+    "button": "Descarcă Excel"
+  },
+  "dataTable": {
+    "noData": "Nu există date"
+  },
+  "logPanel": {
+    "title": "Jurnal",
+    "empty": "Niciun jurnal încă"
+  },
+  "excel": {
+    "sortedDimensions": "Dimensiuni Sortate",
+    "a4Pages": "Pagini A4",
+    "a3Pages": "Pagini A3",
+    "customPages": "Pagini Personalizate",
+    "costSummary": "Sumar Costuri",
+    "rollOptimization": "Optimizare Role",
+    "page": "Pagină",
+    "width": "Lățime (mm)",
+    "height": "Înălțime (mm)",
+    "category": "Categorie",
+    "optimalRoll": "Rolă optimă (mm)",
+    "needsRotation": "Necesită Rotire",
+    "waste": "Deșeu (mm)",
+    "yes": "Da",
+    "no": "Nu",
+    "roll": "Rolă {{width}}mm",
+    "numberOfPages": "Număr de Pagini",
+    "totalSurfaceArea": "Suprafață Totală (m²)",
+    "color": "Color",
+    "bw": "A/N",
+    "lines": "Linii",
+    "mixt": "Mix",
+    "fullColor": "Full Color",
+    "scan": "Scanare",
+    "rollWidth": "Lățime Rolă (mm)",
+    "pagesNeedingRotation": "Pagini Care Necesită Rotire",
+    "totalWaste": "Deșeu Total (mm)",
+    "avgWastePerPage": "Deșeu Mediu per Pagină (mm)"
+  },
+  "logs": {
+    "startingAnalysis": "Se începe analiza...",
+    "noPagesFound": "Nu s-au găsit pagini în PDF",
+    "foundPages": "S-au găsit {{a4}} A4, {{a3}} A3, {{custom}} pagini personalizate",
+    "customPagesOrganized": "Pagini personalizate organizate în {{count}} grupuri de role",
+    "surfaceArea": "Suprafața paginilor personalizate: {{area}} m²",
+    "analysisComplete": "Analiză completă!",
+    "analysisFailed": "Analiză eșuată: {{error}}",
+    "processingPdf": "Se procesează PDF-ul cu {{count}} pagini",
+    "errorProcessingPage": "Eroare la procesarea paginii {{page}}",
+    "successfullyProcessed": "{{count}} pagini procesate cu succes"
+  }
+}

@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { AnalysisResult, LogEntry } from './types'
 import { getPageDimensions } from './pdf'
 import { groupAndSortPages } from './categorize'
@@ -10,9 +11,11 @@ import { ResultsSummary } from './components/ResultsSummary'
 import { LogPanel } from './components/LogPanel'
 import { SheetTabs } from './components/SheetTabs'
 import { DownloadButton } from './components/DownloadButton'
+
 import './App.css'
 
 export default function App() {
+  const { t } = useTranslation()
   const [file, setFile] = useState<File | null>(null)
   const [fileName, setFileName] = useState<string | null>(null)
   const [result, setResult] = useState<AnalysisResult | null>(null)
@@ -51,23 +54,23 @@ export default function App() {
     setActiveTab('sorted')
 
     try {
-      logger.info('Starting analysis...')
+      logger.info(t('logs.startingAnalysis'))
       const dimensions = await getPageDimensions(file, logger)
       if (dimensions.length === 0) {
-        logger.error('No pages found in PDF')
+        logger.error(t('logs.noPagesFound'))
         setRunning(false)
         return
       }
 
       const { a4, a3, custom } = groupAndSortPages(dimensions)
-      logger.info(`Found ${a4.length} A4, ${a3.length} A3, ${custom.length} Custom pages`)
+      logger.info(t('logs.foundPages', { a4: a4.length, a3: a3.length, custom: custom.length }))
 
       const { rollGroups, summaries } = organizeCustomPagesByRoll(custom)
-      logger.info(`Custom pages organized into ${summaries.length} roll groups`)
+      logger.info(t('logs.customPagesOrganized', { count: summaries.length }))
 
       const totalSurfaceAreaMm2 = calculateSurfaceArea(custom)
       const surfaceAreaM2 = convertToMetersSquared(totalSurfaceAreaMm2)
-      logger.info(`Custom pages surface area: ${surfaceAreaM2.toFixed(4)} m²`)
+      logger.info(t('logs.surfaceArea', { area: surfaceAreaM2.toFixed(4) }))
 
       const res: AnalysisResult = {
         dimensions,
@@ -81,19 +84,19 @@ export default function App() {
       }
 
       setResult(res)
-      logger.info('Analysis complete!')
+      logger.info(t('logs.analysisComplete'))
     } catch (err) {
-      logger.error(`Analysis failed: ${err instanceof Error ? err.message : String(err)}`)
+      logger.error(t('logs.analysisFailed', { error: err instanceof Error ? err.message : String(err) }))
     } finally {
       setRunning(false)
     }
-  }, [file, running, logger])
+  }, [file, running, logger, t])
 
   return (
     <div className="app">
       <header className="app-header">
-        <h1>PDF Analyzer</h1>
-        <p className="subtitle">Page Dimensions &amp; Print Cost Calculator</p>
+        <h1>{t('app.title')}</h1>
+        <p className="subtitle">{t('app.subtitle')}</p>
       </header>
 
       <div className="toolbar">
@@ -105,14 +108,14 @@ export default function App() {
               checked={verbose}
               onChange={e => setVerbose(e.target.checked)}
             />
-            Verbose
+            {t('app.verbose')}
           </label>
           <button
             className="btn btn-run"
             onClick={handleRun}
             disabled={!file || running}
           >
-            {running ? 'Processing…' : 'Run Analysis'}
+            {running ? t('app.processing') : t('app.runAnalysis')}
           </button>
           <DownloadButton result={result} fileName={fileName} />
         </div>

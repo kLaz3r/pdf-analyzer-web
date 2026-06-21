@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { AnalysisResult, ColumnDef } from '../types'
 import { DataTable } from './DataTable'
 
@@ -10,18 +11,6 @@ interface SheetTabsProps {
 interface GenericRow {
   [key: string]: string | number | null | undefined
 }
-
-const COST_COLUMNS: ColumnDef<GenericRow>[] = [
-  { key: 'Category', label: 'Category' },
-  { key: 'Pages', label: 'Pages' },
-  { key: 'Surface (m²)', label: 'Surface (m²)' },
-  { key: 'Color', label: 'Color' },
-  { key: 'B/W', label: 'B/W' },
-  { key: 'Lines', label: 'Lines' },
-  { key: 'Mixt', label: 'Mixt' },
-  { key: 'Full Color', label: 'Full Color' },
-  { key: 'Scan', label: 'Scan' },
-]
 
 function tierPrice(n: number, tiers: [number, number, number][]): number {
   for (const [min, max, p] of tiers) {
@@ -42,19 +31,33 @@ function costRows(result: AnalysisResult): GenericRow[] {
   return [
     { Category: 'A4', Pages: result.a4Pages.length, 'Surface (m²)': '-', Color: euro(a4Color), 'B/W': euro(a4Bw), Lines: '-', Mixt: '-', 'Full Color': '-', Scan: '-' },
     { Category: 'A3', Pages: result.a3Pages.length, 'Surface (m²)': '-', Color: euro(a3Color), 'B/W': euro(a3Bw), Lines: '-', Mixt: '-', 'Full Color': '-', Scan: '-' },
-    { Category: 'Custom', Pages: result.customPages.length, 'Surface (m²)': surface.toFixed(4), Color: '-', 'B/W': '-', Lines: `${Math.round(surface * 34)} €`, Mixt: `${Math.round(surface * 40)} €`, 'Full Color': `${Math.round(surface * 60)} €`, Scan: `${Math.round(surface * 14)} €` },
+    { Category: 'Personalizate', Pages: result.customPages.length, 'Surface (m²)': surface.toFixed(4), Color: '-', 'B/W': '-', Lines: `${Math.round(surface * 34)} €`, Mixt: `${Math.round(surface * 40)} €`, 'Full Color': `${Math.round(surface * 60)} €`, Scan: `${Math.round(surface * 14)} €` },
   ]
 }
 
 export function SheetTabs({ result, activeTab, onTabChange }: SheetTabsProps) {
+  const { t } = useTranslation()
+
+  const COST_COLUMNS: ColumnDef<GenericRow>[] = [
+    { key: 'Category', label: t('summary.category') },
+    { key: 'Pages', label: t('summary.pages') },
+    { key: 'Surface (m²)', label: t('summary.surface') },
+    { key: 'Color', label: t('summary.color') },
+    { key: 'B/W', label: t('summary.bw') },
+    { key: 'Lines', label: t('summary.lines') },
+    { key: 'Mixt', label: t('summary.mixt') },
+    { key: 'Full Color', label: t('summary.fullColor') },
+    { key: 'Scan', label: t('summary.scan') },
+  ]
+
   const tabs = [
-    { id: 'sorted', label: `Sorted (${result.dimensions.length})` },
+    { id: 'sorted', label: `${t('sheetTabs.sorted')} (${result.dimensions.length})` },
     { id: 'a4', label: `A4 (${result.a4Pages.length})` },
     { id: 'a3', label: `A3 (${result.a3Pages.length})` },
-    { id: 'custom', label: `Custom (${result.customPages.length})` },
-    ...result.rollSummaries.map(s => ({ id: `roll-${s.rollWidth}`, label: `Roll ${s.rollWidth}mm (${s.pages.length})` })),
-    { id: 'costs', label: 'Cost Summary' },
-    { id: 'optimization', label: 'Roll Optimization' },
+    { id: 'custom', label: `${t('sheetTabs.custom')} (${result.customPages.length})` },
+    ...result.rollSummaries.map(s => ({ id: `roll-${s.rollWidth}`, label: t('sheetTabs.roll', { width: s.rollWidth, count: s.pages.length }) })),
+    { id: 'costs', label: t('sheetTabs.costSummary') },
+    { id: 'optimization', label: t('sheetTabs.rollOptimization') },
   ]
 
   const renderTab = () => {
@@ -62,37 +65,37 @@ export function SheetTabs({ result, activeTab, onTabChange }: SheetTabsProps) {
       case 'sorted': {
         const sorted = [...result.dimensions].sort((a, b) => a.widthMm !== b.widthMm ? a.widthMm - b.widthMm : a.heightMm - b.heightMm)
         const cols: ColumnDef<GenericRow>[] = [
-          { key: 'page', label: 'Page' },
-          { key: 'widthMm', label: 'Width (mm)' },
-          { key: 'heightMm', label: 'Height (mm)' },
-          { key: 'category', label: 'Category' },
+          { key: 'page', label: t('sheetTabs.page') },
+          { key: 'widthMm', label: t('sheetTabs.width') },
+          { key: 'heightMm', label: t('sheetTabs.height') },
+          { key: 'category', label: t('sheetTabs.category') },
         ]
         return <DataTable columns={cols} data={sorted as unknown as GenericRow[]} />
       }
       case 'a4': {
         const cols: ColumnDef<GenericRow>[] = [
-          { key: 'page', label: 'Page' },
-          { key: 'widthMm', label: 'Width (mm)' },
-          { key: 'heightMm', label: 'Height (mm)' },
+          { key: 'page', label: t('sheetTabs.page') },
+          { key: 'widthMm', label: t('sheetTabs.width') },
+          { key: 'heightMm', label: t('sheetTabs.height') },
         ]
         return <DataTable columns={cols} data={result.a4Pages as unknown as GenericRow[]} />
       }
       case 'a3': {
         const cols: ColumnDef<GenericRow>[] = [
-          { key: 'page', label: 'Page' },
-          { key: 'widthMm', label: 'Width (mm)' },
-          { key: 'heightMm', label: 'Height (mm)' },
+          { key: 'page', label: t('sheetTabs.page') },
+          { key: 'widthMm', label: t('sheetTabs.width') },
+          { key: 'heightMm', label: t('sheetTabs.height') },
         ]
         return <DataTable columns={cols} data={result.a3Pages as unknown as GenericRow[]} />
       }
       case 'custom': {
         const cols: ColumnDef<GenericRow>[] = [
-          { key: 'page', label: 'Page' },
-          { key: 'widthMm', label: 'Width (mm)' },
-          { key: 'heightMm', label: 'Height (mm)' },
-          { key: 'optimalRollMm', label: 'Optimal Roll (mm)', render: (r) => r.optimalRollMm ?? '-' },
-          { key: 'needsRotation', label: 'Rotation', render: (r) => r.needsRotation ? 'Yes' : 'No' },
-          { key: 'wasteMm', label: 'Waste (mm)', render: (r) => r.wasteMm ?? 0 },
+          { key: 'page', label: t('sheetTabs.page') },
+          { key: 'widthMm', label: t('sheetTabs.width') },
+          { key: 'heightMm', label: t('sheetTabs.height') },
+          { key: 'optimalRollMm', label: t('sheetTabs.optimalRoll'), render: (r) => r.optimalRollMm ?? '-' },
+          { key: 'needsRotation', label: t('sheetTabs.rotation'), render: (r) => r.needsRotation ? t('sheetTabs.yes') : t('sheetTabs.no') },
+          { key: 'wasteMm', label: t('sheetTabs.waste'), render: (r) => r.wasteMm ?? 0 },
         ]
         return <DataTable columns={cols} data={result.customPages as unknown as GenericRow[]} />
       }
@@ -101,11 +104,11 @@ export function SheetTabs({ result, activeTab, onTabChange }: SheetTabsProps) {
       }
       case 'optimization': {
         const cols: ColumnDef<GenericRow>[] = [
-          { key: 'rollWidth', label: 'Roll Width (mm)' },
-          { key: 'numPages', label: 'Pages' },
-          { key: 'rotatedPages', label: 'Rotated' },
-          { key: 'totalWaste', label: 'Total Waste (mm)' },
-          { key: 'avgWaste', label: 'Avg Waste (mm)' },
+          { key: 'rollWidth', label: t('sheetTabs.rollWidth') },
+          { key: 'numPages', label: t('summary.pages') },
+          { key: 'rotatedPages', label: t('sheetTabs.rotated') },
+          { key: 'totalWaste', label: t('sheetTabs.totalWaste') },
+          { key: 'avgWaste', label: t('sheetTabs.avgWaste') },
         ]
         return <DataTable columns={cols} data={result.rollSummaries as unknown as GenericRow[]} />
       }
@@ -114,11 +117,11 @@ export function SheetTabs({ result, activeTab, onTabChange }: SheetTabsProps) {
           const rollWidth = Number(activeTab.replace('roll-', ''))
           const pages = result.rollGroups[rollWidth] ?? []
           const cols: ColumnDef<GenericRow>[] = [
-            { key: 'page', label: 'Page' },
-            { key: 'widthMm', label: 'Width (mm)' },
-            { key: 'heightMm', label: 'Height (mm)' },
-            { key: 'needsRotation', label: 'Rotation', render: (r) => r.needsRotation ? 'Yes' : 'No' },
-            { key: 'wasteMm', label: 'Waste (mm)', render: (r) => r.wasteMm ?? 0 },
+            { key: 'page', label: t('sheetTabs.page') },
+            { key: 'widthMm', label: t('sheetTabs.width') },
+            { key: 'heightMm', label: t('sheetTabs.height') },
+            { key: 'needsRotation', label: t('sheetTabs.rotation'), render: (r) => r.needsRotation ? t('sheetTabs.yes') : t('sheetTabs.no') },
+            { key: 'wasteMm', label: t('sheetTabs.waste'), render: (r) => r.wasteMm ?? 0 },
           ]
           return <DataTable columns={cols} data={pages as unknown as GenericRow[]} />
         }

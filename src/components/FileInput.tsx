@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface FileInputProps {
   onFileSelect: (file: File) => void
@@ -6,6 +7,7 @@ interface FileInputProps {
 }
 
 export function FileInput({ onFileSelect, disabled }: FileInputProps) {
+  const { t } = useTranslation()
   const inputRef = useRef<HTMLInputElement>(null)
   const [dragOver, setDragOver] = useState(false)
   const [fileName, setFileName] = useState<string | null>(null)
@@ -50,7 +52,7 @@ export function FileInput({ onFileSelect, disabled }: FileInputProps) {
       {fileName ? (
         <span className="file-name">{fileName}</span>
       ) : (
-        <span className="file-placeholder">Drop PDF here or click to browse</span>
+        <span className="file-placeholder">{t('fileInput.placeholder')}</span>
       )}
     </div>
   )

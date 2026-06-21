@@ -1,7 +1,9 @@
 import * as XLSX from 'xlsx'
 import type { AnalysisResult } from './types'
+import i18n from './i18n'
 
 export function generateWorkbook(result: AnalysisResult): XLSX.WorkBook {
+  const { t } = i18n
   const book = XLSX.utils.book_new()
 
   // Sorted Dimensions
@@ -9,82 +11,82 @@ export function generateWorkbook(result: AnalysisResult): XLSX.WorkBook {
     a.widthMm !== b.widthMm ? a.widthMm - b.widthMm : a.heightMm - b.heightMm
   )
   const sortedData = sorted.map(p => ({
-    Page: p.page,
-    'Width (mm)': p.widthMm,
-    'Height (mm)': p.heightMm,
-    Category: p.category,
+    [t('excel.page')]: p.page,
+    [t('excel.width')]: p.widthMm,
+    [t('excel.height')]: p.heightMm,
+    [t('excel.category')]: p.category,
   }))
-  XLSX.utils.book_append_sheet(book, XLSX.utils.json_to_sheet(sortedData), 'Sorted Dimensions')
+  XLSX.utils.book_append_sheet(book, XLSX.utils.json_to_sheet(sortedData), t('excel.sortedDimensions'))
 
   // A4 Pages
   XLSX.utils.book_append_sheet(
     book,
     XLSX.utils.json_to_sheet(result.a4Pages.map(p => ({
-      Page: p.page,
-      'Width (mm)': p.widthMm,
-      'Height (mm)': p.heightMm,
+      [t('excel.page')]: p.page,
+      [t('excel.width')]: p.widthMm,
+      [t('excel.height')]: p.heightMm,
     }))),
-    'A4 Pages'
+    t('excel.a4Pages')
   )
 
   // A3 Pages
   XLSX.utils.book_append_sheet(
     book,
     XLSX.utils.json_to_sheet(result.a3Pages.map(p => ({
-      Page: p.page,
-      'Width (mm)': p.widthMm,
-      'Height (mm)': p.heightMm,
+      [t('excel.page')]: p.page,
+      [t('excel.width')]: p.widthMm,
+      [t('excel.height')]: p.heightMm,
     }))),
-    'A3 Pages'
+    t('excel.a3Pages')
   )
 
   // Custom Pages
   XLSX.utils.book_append_sheet(
     book,
     XLSX.utils.json_to_sheet(result.customPages.map(p => ({
-      Page: p.page,
-      'Width (mm)': p.widthMm,
-      'Height (mm)': p.heightMm,
-      'Optimal Roll (mm)': p.optimalRollMm ?? '',
-      'Needs Rotation': p.needsRotation ? 'Yes' : 'No',
-      'Waste (mm)': p.wasteMm ?? 0,
+      [t('excel.page')]: p.page,
+      [t('excel.width')]: p.widthMm,
+      [t('excel.height')]: p.heightMm,
+      [t('excel.optimalRoll')]: p.optimalRollMm ?? '',
+      [t('excel.needsRotation')]: p.needsRotation ? t('excel.yes') : t('excel.no'),
+      [t('excel.waste')]: p.wasteMm ?? 0,
     }))),
-    'Custom Pages'
+    t('excel.customPages')
   )
 
   // Roll sheets
   for (const summary of result.rollSummaries) {
     const data = summary.pages.map(p => ({
-      Page: p.page,
-      'Width (mm)': p.widthMm,
-      'Height (mm)': p.heightMm,
-      'Needs Rotation': p.needsRotation ? 'Yes' : 'No',
-      'Waste (mm)': p.wasteMm ?? 0,
+      [t('excel.page')]: p.page,
+      [t('excel.width')]: p.widthMm,
+      [t('excel.height')]: p.heightMm,
+      [t('excel.needsRotation')]: p.needsRotation ? t('excel.yes') : t('excel.no'),
+      [t('excel.waste')]: p.wasteMm ?? 0,
     }))
     XLSX.utils.book_append_sheet(
       book,
       XLSX.utils.json_to_sheet(data),
-      `Roll ${summary.rollWidth}mm`
+      t('excel.roll', { width: summary.rollWidth })
     )
   }
 
   // Cost Summary
   const costData = [
-    { Category: 'A4', 'Number of Pages': result.a4Pages.length, 'Total Surface Area (m²)': '', Color: calculateColorA4Price(result.a4Pages.length), 'B/W': calculateGrayscaleA4Price(result.a4Pages.length), Lines: '', Mixt: '', 'Full Color': '', Scan: '' },
-    { Category: 'A3', 'Number of Pages': result.a3Pages.length, 'Total Surface Area (m²)': '', Color: calculateColorA3Price(result.a3Pages.length), 'B/W': calculateGrayscaleA3Price(result.a3Pages.length), Lines: '', Mixt: '', 'Full Color': '', Scan: '' },
-    { Category: 'Custom', 'Number of Pages': result.customPages.length, 'Total Surface Area (m²)': result.surfaceAreaM2, Color: '', 'B/W': '', Lines: Math.round(result.surfaceAreaM2 * 34), Mixt: Math.round(result.surfaceAreaM2 * 40), 'Full Color': Math.round(result.surfaceAreaM2 * 60), Scan: Math.round(result.surfaceAreaM2 * 14) },
+    { [t('excel.category')]: 'A4', [t('excel.numberOfPages')]: result.a4Pages.length, [t('excel.totalSurfaceArea')]: '', [t('excel.color')]: calculateColorA4Price(result.a4Pages.length), [t('excel.bw')]: calculateGrayscaleA4Price(result.a4Pages.length), [t('excel.lines')]: '', [t('excel.mixt')]: '', [t('excel.fullColor')]: '', [t('excel.scan')]: '' },
+    { [t('excel.category')]: 'A3', [t('excel.numberOfPages')]: result.a3Pages.length, [t('excel.totalSurfaceArea')]: '', [t('excel.color')]: calculateColorA3Price(result.a3Pages.length), [t('excel.bw')]: calculateGrayscaleA3Price(result.a3Pages.length), [t('excel.lines')]: '', [t('excel.mixt')]: '', [t('excel.fullColor')]: '', [t('excel.scan')]: '' },
+    { [t('excel.category')]: 'Personalizate', [t('excel.numberOfPages')]: result.customPages.length, [t('excel.totalSurfaceArea')]: result.surfaceAreaM2, [t('excel.color')]: '', [t('excel.bw')]: '', [t('excel.lines')]: Math.round(result.surfaceAreaM2 * 34), [t('excel.mixt')]: Math.round(result.surfaceAreaM2 * 40), [t('excel.fullColor')]: Math.round(result.surfaceAreaM2 * 60), [t('excel.scan')]: Math.round(result.surfaceAreaM2 * 14) },
   ]
-  XLSX.utils.book_append_sheet(book, XLSX.utils.json_to_sheet(costData), 'Cost Summary')
+  XLSX.utils.book_append_sheet(book, XLSX.utils.json_to_sheet(costData), t('excel.costSummary'))
 
   // Roll Optimization
   const optData = result.rollSummaries.map(s => ({
-    'Roll Width (mm)': s.rollWidth,
-    'Number of Pages': s.pages.length,
-    'Pages Needing Rotation': s.rotatedPages,
-    'Total Waste (mm)': s.totalWaste,
-    'Average Waste per Page (mm)': s.avgWaste,
+    [t('excel.rollWidth')]: s.rollWidth,
+    [t('excel.numberOfPages')]: s.pages.length,
+    [t('excel.pagesNeedingRotation')]: s.rotatedPages,
+    [t('excel.totalWaste')]: s.totalWaste,
+    [t('excel.avgWastePerPage')]: s.avgWaste,
   }))
-  XLSX.utils.book_append_sheet(book, XLSX.utils.json_to_sheet(optData), 'Roll Optimization')
+  XLSX.utils.book_append_sheet(book, XLSX.utils.json_to_sheet(optData), t('excel.rollOptimization'))
 
   return book
 }

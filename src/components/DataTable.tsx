@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { ColumnDef } from '../types'
 
 interface DataTableProps<T extends Record<string, unknown>> {
@@ -7,6 +8,7 @@ interface DataTableProps<T extends Record<string, unknown>> {
 }
 
 export function DataTable<T extends Record<string, unknown>>({ columns, data }: DataTableProps<T>) {
+  const { t } = useTranslation()
   const [sortKey, setSortKey] = useState<string | null>(null)
   const [sortAsc, setSortAsc] = useState(true)
 
@@ -32,7 +34,7 @@ export function DataTable<T extends Record<string, unknown>>({ columns, data }: 
   }
 
   if (data.length === 0) {
-    return <div className="data-table-empty">No data</div>
+    return <div className="data-table-empty">{t('dataTable.noData')}</div>
   }
 
   return (

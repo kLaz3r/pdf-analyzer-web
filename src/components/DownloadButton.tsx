@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { AnalysisResult } from '../types'
 import { downloadExcel } from '../excel'
 
@@ -7,6 +8,7 @@ interface DownloadButtonProps {
 }
 
 export function DownloadButton({ result, fileName }: DownloadButtonProps) {
+  const { t } = useTranslation()
   if (!result) return null
 
   const suggestedName = fileName
@@ -15,7 +17,7 @@ export function DownloadButton({ result, fileName }: DownloadButtonProps) {
 
   return (
     <button className="btn btn-download" onClick={() => downloadExcel(result, suggestedName)}>
-      Download Excel
+      {t('download.button')}
     </button>
   )
 }
