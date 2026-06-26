@@ -15,6 +15,9 @@
     "totalPages": "Total pagini:",
     "a4Pages": "Pagini A4:",
     "a3Pages": "Pagini A3:",
+    "a2Pages": "Pagini A2:",
+    "a1Pages": "Pagini A1:",
+    "a0Pages": "Pagini A0:",
     "customPages": "Pagini atipice:",
     "rollGroups": "Grupuri role:",
     "costs": "Costuri",
@@ -46,7 +49,8 @@
     "totalWaste": "Deșeu total (mm)",
     "avgWaste": "Deșeu mediu (mm)",
     "yes": "Da",
-    "no": "Nu"
+    "no": "Nu",
+    "printed": "Tipărit"
   },
   "download": {
     "button": "Descarcă Excel"
@@ -62,6 +66,9 @@
     "sortedDimensions": "Dimensiuni Sortate",
     "a4Pages": "Pagini A4",
     "a3Pages": "Pagini A3",
+    "a2Pages": "Pagini A2",
+    "a1Pages": "Pagini A1",
+    "a0Pages": "Pagini A0",
     "customPages": "Pagini Atipice",
     "costSummary": "Sumar Costuri",
     "rollOptimization": "Optimizare Role",
@@ -91,7 +98,7 @@
   "logs": {
     "startingAnalysis": "Se începe analiza...",
     "noPagesFound": "Nu s-au găsit pagini în PDF",
-    "foundPages": "S-au găsit {{a4}} A4, {{a3}} A3, {{custom}} pagini atipice",
+    "foundPages": "S-au găsit {{a4}} A4, {{a3}} A3, {{a2}} A2, {{a1}} A1, {{a0}} A0, {{custom}} atipice",
     "customPagesOrganized": "Pagini atipice organizate în {{count}} grupuri de role",
     "surfaceArea": "Suprafața paginilor atipice: {{area}} m²",
     "analysisComplete": "Analiză completă!",

@@ -6,12 +6,33 @@ import { cn } from '../lib/utils'
 interface DataTableProps<T extends Record<string, unknown>> {
   columns: ColumnDef<T>[]
   data: T[]
+  printedPages?: Set<number>
+  onTogglePrinted?: (page: number) => void
 }
 
-export function DataTable<T extends Record<string, unknown>>({ columns, data }: DataTableProps<T>) {
+export function DataTable<T extends Record<string, unknown>>({ columns, data, printedPages, onTogglePrinted }: DataTableProps<T>) {
   const { t } = useTranslation()
   const [sortKey, setSortKey] = useState<string | null>(null)
   const [sortAsc, setSortAsc] = useState(true)
+
+  const allColumns = useMemo<ColumnDef<T>[]>(() => {
+    if (!printedPages || !onTogglePrinted) return columns
+    return [
+      {
+        key: '__printed__',
+        label: t('sheetTabs.printed'),
+        render: (row) => (
+          <input
+            type="checkbox"
+            checked={printedPages.has((row as unknown as { page: number }).page)}
+            onChange={() => onTogglePrinted((row as unknown as { page: number }).page)}
+            className="h-4 w-4 cursor-pointer rounded border-gray-300 text-brand-purple focus:ring-brand-purple"
+          />
+        ),
+      } as ColumnDef<T>,
+      ...columns,
+    ]
+  }, [columns, printedPages, onTogglePrinted, t])
 
   const sorted = useMemo(() => {
     if (!sortKey) return data
@@ -43,7 +64,7 @@ export function DataTable<T extends Record<string, unknown>>({ columns, data }: 
       <table className="w-full text-left text-xs">
         <thead className="border-b border-gray-200 bg-brand-purple/[0.04] text-xs font-medium uppercase text-brand-purple/70 dark:border-gray-700 dark:bg-white/[0.03] dark:text-gray-400">
           <tr>
-            {columns.map(col => (
+            {allColumns.map(col => (
               <th
                 key={col.key}
                 onClick={() => toggleSort(col.key)}
@@ -62,8 +83,8 @@ export function DataTable<T extends Record<string, unknown>>({ columns, data }: 
         </thead>
         <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
           {sorted.map((row, i) => (
-            <tr key={i} className="hover:bg-gray-50 dark:hover:bg-white/[0.03]">
-              {columns.map(col => {
+            <tr key={i} className={cn("hover:bg-gray-50 dark:hover:bg-white/[0.03]", printedPages?.has((row as unknown as { page: number }).page) && "bg-brand-purple/[0.04] dark:bg-brand-purple/[0.07]")}>
+              {allColumns.map(col => {
                 const val = col.render
                   ? col.render(row as T)
                   : (row[col.key] as string | number)

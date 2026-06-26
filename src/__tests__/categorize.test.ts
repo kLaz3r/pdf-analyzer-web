@@ -104,6 +104,71 @@ describe('categorizePageCategory', () => {
     expect(categorizePageCategory(306, 210)).toBe('Custom')
   })
 
+  it('a2 portrait exact', () => {
+    expect(categorizePageCategory(420, 594)).toBe('A2')
+  })
+
+  it('a2 landscape exact', () => {
+    expect(categorizePageCategory(594, 420)).toBe('A2')
+  })
+
+  it('a2 with tolerance', () => {
+    expect(categorizePageCategory(418, 594)).toBe('A2')
+    expect(categorizePageCategory(420, 592)).toBe('A2')
+    expect(categorizePageCategory(422, 596)).toBe('A2')
+  })
+
+  it('a2 at boundaries', () => {
+    expect(categorizePageCategory(415, 589)).toBe('A2')
+    expect(categorizePageCategory(425, 599)).toBe('A2')
+  })
+
+  it('a2 just outside boundaries', () => {
+    expect(categorizePageCategory(414, 594)).toBe('Custom')
+    expect(categorizePageCategory(420, 588)).toBe('Custom')
+  })
+
+  it('a1 portrait exact', () => {
+    expect(categorizePageCategory(594, 841)).toBe('A1')
+  })
+
+  it('a1 landscape exact', () => {
+    expect(categorizePageCategory(841, 594)).toBe('A1')
+  })
+
+  it('a1 with tolerance', () => {
+    expect(categorizePageCategory(592, 841)).toBe('A1')
+    expect(categorizePageCategory(594, 839)).toBe('A1')
+  })
+
+  it('a1 at boundaries', () => {
+    expect(categorizePageCategory(589, 836)).toBe('A1')
+    expect(categorizePageCategory(599, 846)).toBe('A1')
+  })
+
+  it('a0 portrait exact', () => {
+    expect(categorizePageCategory(841, 1189)).toBe('A0')
+  })
+
+  it('a0 landscape exact', () => {
+    expect(categorizePageCategory(1189, 841)).toBe('A0')
+  })
+
+  it('a0 with tolerance', () => {
+    expect(categorizePageCategory(839, 1189)).toBe('A0')
+    expect(categorizePageCategory(841, 1187)).toBe('A0')
+  })
+
+  it('a0 at boundaries', () => {
+    expect(categorizePageCategory(836, 1184)).toBe('A0')
+    expect(categorizePageCategory(846, 1194)).toBe('A0')
+  })
+
+  it('a0 just outside boundaries', () => {
+    expect(categorizePageCategory(835, 1189)).toBe('Custom')
+    expect(categorizePageCategory(841, 1183)).toBe('Custom')
+  })
+
   it('a3 just below boundary width', () => {
     expect(categorizePageCategory(291, 420)).toBe('Custom')
     expect(categorizePageCategory(420, 291)).toBe('Custom')

@@ -46,11 +46,32 @@ export interface CostSummaryRow {
   scan: number | null
 }
 
+function surfaceRow(category: string, numPages: number, surfaceAreaM2: number | null): CostSummaryRow {
+  const s = surfaceAreaM2 ?? 0
+  return {
+    category,
+    numPages,
+    surfaceAreaM2,
+    color: null,
+    bw: null,
+    lines: surfaceAreaM2 !== null ? Math.round(s * Config.CUSTOM_PRICES['Lines']) : null,
+    mixt: surfaceAreaM2 !== null ? Math.round(s * Config.CUSTOM_PRICES['Mixt']) : null,
+    fullColor: surfaceAreaM2 !== null ? Math.round(s * Config.CUSTOM_PRICES['Full Color']) : null,
+    scan: surfaceAreaM2 !== null ? Math.round(s * Config.CUSTOM_PRICES['Scan']) : null,
+  }
+}
+
 export function buildCostSummary(
   a4Count: number,
   a3Count: number,
+  a2Count: number,
+  a1Count: number,
+  a0Count: number,
   customCount: number,
-  surfaceAreaM2: number
+  a2SurfaceAreaM2: number,
+  a1SurfaceAreaM2: number,
+  a0SurfaceAreaM2: number,
+  customSurfaceAreaM2: number,
 ): CostSummaryRow[] {
   return [
     {
@@ -75,16 +96,9 @@ export function buildCostSummary(
       fullColor: null,
       scan: null,
     },
-    {
-      category: 'Custom',
-      numPages: customCount,
-      surfaceAreaM2: Math.round(surfaceAreaM2 * 10000) / 10000,
-      color: null,
-      bw: null,
-      lines: Math.round(surfaceAreaM2 * Config.CUSTOM_PRICES['Lines']),
-      mixt: Math.round(surfaceAreaM2 * Config.CUSTOM_PRICES['Mixt']),
-      fullColor: Math.round(surfaceAreaM2 * Config.CUSTOM_PRICES['Full Color']),
-      scan: Math.round(surfaceAreaM2 * Config.CUSTOM_PRICES['Scan']),
-    },
+    surfaceRow('A2', a2Count, a2SurfaceAreaM2),
+    surfaceRow('A1', a1Count, a1SurfaceAreaM2),
+    surfaceRow('A0', a0Count, a0SurfaceAreaM2),
+    surfaceRow('Atipice', customCount, customSurfaceAreaM2),
   ]
 }

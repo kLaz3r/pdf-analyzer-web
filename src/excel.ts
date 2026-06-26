@@ -40,6 +40,39 @@ export function generateWorkbook(result: AnalysisResult): XLSX.WorkBook {
     t('excel.a3Pages')
   )
 
+  // A2 Pages
+  XLSX.utils.book_append_sheet(
+    book,
+    XLSX.utils.json_to_sheet(result.a2Pages.map(p => ({
+      [t('excel.page')]: p.page,
+      [t('excel.width')]: p.widthMm,
+      [t('excel.height')]: p.heightMm,
+    }))),
+    t('excel.a2Pages')
+  )
+
+  // A1 Pages
+  XLSX.utils.book_append_sheet(
+    book,
+    XLSX.utils.json_to_sheet(result.a1Pages.map(p => ({
+      [t('excel.page')]: p.page,
+      [t('excel.width')]: p.widthMm,
+      [t('excel.height')]: p.heightMm,
+    }))),
+    t('excel.a1Pages')
+  )
+
+  // A0 Pages
+  XLSX.utils.book_append_sheet(
+    book,
+    XLSX.utils.json_to_sheet(result.a0Pages.map(p => ({
+      [t('excel.page')]: p.page,
+      [t('excel.width')]: p.widthMm,
+      [t('excel.height')]: p.heightMm,
+    }))),
+    t('excel.a0Pages')
+  )
+
   // Custom Pages
   XLSX.utils.book_append_sheet(
     book,
@@ -71,10 +104,24 @@ export function generateWorkbook(result: AnalysisResult): XLSX.WorkBook {
   }
 
   // Cost Summary
+  const surfaceCostRow = (category: string, count: number, surface: number) => ({
+    [t('excel.category')]: category,
+    [t('excel.numberOfPages')]: count,
+    [t('excel.totalSurfaceArea')]: Math.round(surface * 10000) / 10000,
+    [t('excel.color')]: '',
+    [t('excel.bw')]: '',
+    [t('excel.lines')]: Math.round(surface * 34),
+    [t('excel.mixt')]: Math.round(surface * 40),
+    [t('excel.fullColor')]: Math.round(surface * 60),
+    [t('excel.scan')]: Math.round(surface * 14),
+  })
   const costData = [
     { [t('excel.category')]: 'A4', [t('excel.numberOfPages')]: result.a4Pages.length, [t('excel.totalSurfaceArea')]: '', [t('excel.color')]: calculateColorA4Price(result.a4Pages.length), [t('excel.bw')]: calculateGrayscaleA4Price(result.a4Pages.length), [t('excel.lines')]: '', [t('excel.mixt')]: '', [t('excel.fullColor')]: '', [t('excel.scan')]: '' },
     { [t('excel.category')]: 'A3', [t('excel.numberOfPages')]: result.a3Pages.length, [t('excel.totalSurfaceArea')]: '', [t('excel.color')]: calculateColorA3Price(result.a3Pages.length), [t('excel.bw')]: calculateGrayscaleA3Price(result.a3Pages.length), [t('excel.lines')]: '', [t('excel.mixt')]: '', [t('excel.fullColor')]: '', [t('excel.scan')]: '' },
-    { [t('excel.category')]: 'Atipice', [t('excel.numberOfPages')]: result.customPages.length, [t('excel.totalSurfaceArea')]: result.surfaceAreaM2, [t('excel.color')]: '', [t('excel.bw')]: '', [t('excel.lines')]: Math.round(result.surfaceAreaM2 * 34), [t('excel.mixt')]: Math.round(result.surfaceAreaM2 * 40), [t('excel.fullColor')]: Math.round(result.surfaceAreaM2 * 60), [t('excel.scan')]: Math.round(result.surfaceAreaM2 * 14) },
+    surfaceCostRow('A2', result.a2Pages.length, result.a2SurfaceAreaM2),
+    surfaceCostRow('A1', result.a1Pages.length, result.a1SurfaceAreaM2),
+    surfaceCostRow('A0', result.a0Pages.length, result.a0SurfaceAreaM2),
+    surfaceCostRow('Atipice', result.customPages.length, result.customSurfaceAreaM2),
   ]
   XLSX.utils.book_append_sheet(book, XLSX.utils.json_to_sheet(costData), t('excel.costSummary'))
 

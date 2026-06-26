@@ -13,8 +13,14 @@ export function ResultsSummary({ result, fileName }: ResultsSummaryProps) {
   const costs = buildCostSummary(
     result.a4Pages.length,
     result.a3Pages.length,
+    result.a2Pages.length,
+    result.a1Pages.length,
+    result.a0Pages.length,
     result.customPages.length,
-    result.surfaceAreaM2
+    result.a2SurfaceAreaM2,
+    result.a1SurfaceAreaM2,
+    result.a0SurfaceAreaM2,
+    result.customSurfaceAreaM2,
   )
 
   return (
@@ -39,6 +45,18 @@ export function ResultsSummary({ result, fileName }: ResultsSummaryProps) {
             <tr className="border-b border-gray-100 dark:border-gray-700">
               <td className="whitespace-nowrap px-2 py-1 font-semibold">{t('summary.a3Pages')}</td>
               <td className="px-2 py-1">{result.a3Pages.length}</td>
+            </tr>
+            <tr className="border-b border-gray-100 dark:border-gray-700">
+              <td className="whitespace-nowrap px-2 py-1 font-semibold">{t('summary.a2Pages')}</td>
+              <td className="px-2 py-1">{result.a2Pages.length}</td>
+            </tr>
+            <tr className="border-b border-gray-100 dark:border-gray-700">
+              <td className="whitespace-nowrap px-2 py-1 font-semibold">{t('summary.a1Pages')}</td>
+              <td className="px-2 py-1">{result.a1Pages.length}</td>
+            </tr>
+            <tr className="border-b border-gray-100 dark:border-gray-700">
+              <td className="whitespace-nowrap px-2 py-1 font-semibold">{t('summary.a0Pages')}</td>
+              <td className="px-2 py-1">{result.a0Pages.length}</td>
             </tr>
             <tr className="border-b border-gray-100 dark:border-gray-700">
               <td className="whitespace-nowrap px-2 py-1 font-semibold">{t('summary.customPages')}</td>
@@ -72,12 +90,12 @@ export function ResultsSummary({ result, fileName }: ResultsSummaryProps) {
                   <td className="whitespace-nowrap px-3 py-2 font-semibold text-gray-700 dark:text-gray-300">{row.category}</td>
                   <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{row.numPages}</td>
                   <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{row.surfaceAreaM2?.toFixed(4) ?? '-'}</td>
-                  <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{row.color !== null ? `${row.color.toFixed(2)} €` : '-'}</td>
-                  <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{row.bw !== null ? `${row.bw.toFixed(2)} €` : '-'}</td>
-                  <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{row.lines !== null ? `${row.lines} €` : '-'}</td>
-                  <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{row.mixt !== null ? `${row.mixt} €` : '-'}</td>
-                  <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{row.fullColor !== null ? `${row.fullColor} €` : '-'}</td>
-                  <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{row.scan !== null ? `${row.scan} €` : '-'}</td>
+                  <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{row.color !== null ? `${row.color.toFixed(2)} Lei` : '-'}</td>
+                  <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{row.bw !== null ? `${row.bw.toFixed(2)} Lei` : '-'}</td>
+                  <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{row.lines !== null ? `${row.lines} Lei` : '-'}</td>
+                  <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{row.mixt !== null ? `${row.mixt} Lei` : '-'}</td>
+                  <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{row.fullColor !== null ? `${row.fullColor} Lei` : '-'}</td>
+                  <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{row.scan !== null ? `${row.scan} Lei` : '-'}</td>
                 </tr>
               ))}
             </tbody>

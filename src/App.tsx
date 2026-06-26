@@ -21,7 +21,20 @@ export default function App() {
   const [logs, setLogs] = useState<LogEntry[]>([])
   const [running, setRunning] = useState(false)
   const [activeTab, setActiveTab] = useState('sorted')
+  const [printedPages, setPrintedPages] = useState<Set<number>>(new Set())
   const logsRef = useRef<LogEntry[]>([])
+
+  const handleTogglePrinted = useCallback((pageNum: number) => {
+    setPrintedPages(prev => {
+      const next = new Set(prev)
+      if (next.has(pageNum)) {
+        next.delete(pageNum)
+      } else {
+        next.add(pageNum)
+      }
+      return next
+    })
+  }, [])
 
   const addLog = useCallback((entry: LogEntry) => {
     logsRef.current = [...logsRef.current, entry]
@@ -37,6 +50,7 @@ export default function App() {
     setResult(null)
     setLogs([])
     setActiveTab('sorted')
+    setPrintedPages(new Set())
     logsRef.current = []
   }, [])
 
@@ -47,6 +61,7 @@ export default function App() {
     setLogs([])
     logsRef.current = []
     setActiveTab('sorted')
+    setPrintedPages(new Set())
 
     try {
       logger.info(t('logs.startingAnalysis'))
@@ -57,25 +72,36 @@ export default function App() {
         return
       }
 
-      const { a4, a3, custom } = groupAndSortPages(dimensions)
-      logger.info(t('logs.foundPages', { a4: a4.length, a3: a3.length, custom: custom.length }))
+      const { a4, a3, a2, a1, a0, custom } = groupAndSortPages(dimensions)
+      logger.info(t('logs.foundPages', { a4: a4.length, a3: a3.length, a2: a2.length, a1: a1.length, a0: a0.length, custom: custom.length }))
 
       const { rollGroups, summaries } = organizeCustomPagesByRoll(custom)
       logger.info(t('logs.customPagesOrganized', { count: summaries.length }))
 
       const totalSurfaceAreaMm2 = calculateSurfaceArea(custom)
       const surfaceAreaM2 = convertToMetersSquared(totalSurfaceAreaMm2)
+      const a2SurfaceAreaM2 = convertToMetersSquared(calculateSurfaceArea(a2))
+      const a1SurfaceAreaM2 = convertToMetersSquared(calculateSurfaceArea(a1))
+      const a0SurfaceAreaM2 = convertToMetersSquared(calculateSurfaceArea(a0))
+      const customSurfaceAreaM2 = convertToMetersSquared(calculateSurfaceArea(custom))
       logger.info(t('logs.surfaceArea', { area: surfaceAreaM2.toFixed(4) }))
 
       const res: AnalysisResult = {
         dimensions,
         a4Pages: a4,
         a3Pages: a3,
+        a2Pages: a2,
+        a1Pages: a1,
+        a0Pages: a0,
         customPages: custom,
         rollGroups,
         rollSummaries: summaries,
         totalSurfaceAreaMm2,
         surfaceAreaM2,
+        a2SurfaceAreaM2,
+        a1SurfaceAreaM2,
+        a0SurfaceAreaM2,
+        customSurfaceAreaM2,
       }
 
       setResult(res)
@@ -118,7 +144,7 @@ export default function App() {
       <ResultsSummary result={result} fileName={fileName} />
 
       {result && (
-        <SheetTabs result={result} activeTab={activeTab} onTabChange={setActiveTab} />
+        <SheetTabs result={result} activeTab={activeTab} onTabChange={setActiveTab} printedPages={printedPages} onTogglePrinted={handleTogglePrinted} />
       )}
 
       <LogPanel logs={logs} />
